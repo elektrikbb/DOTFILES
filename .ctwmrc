@@ -1,0 +1,48 @@
+#
+# VARIABLE SETTING
+#
+
+#
+# APPEARANCE
+#
+
+BorderWidth 0
+RightTitleButton ":xlogo" = f.delete
+MaxIconTitleWidth 80
+IconRegion "800x150+10-10" South West 64 64
+
+#
+# FUNCTION
+#
+
+Function "move-or-iconify" { f.move f.deltastop f.iconify }
+
+#
+# SHORTCUT
+#
+
+"Super_L" 	= 	: all		: f.exec "/usr/bin/dmenu_run"
+#"Print" 	=	: all		: f.exec "/usr/bin/flameshot launcher"
+
+Button2 	= 	: root 		: f.menu "basic"
+Button1		=	: icon		: f.function "move-or-iconify"
+Button1		=	: iconmgr	: f.iconify
+
+"F1" 		= 	: all	 	: f.fullscreenzoom
+
+#
+# MENU
+#
+
+menu "basic"
+{
+	"BASIC MENU"		f.title
+	"CTWM Reset"		f.restart
+	"CTWM Exit"		f.quit
+	""			f.nop
+	"Info"			f.identify
+}
+
+#
+# Bar
+#
